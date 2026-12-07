@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ctrl X</title>
+  <style>
+    body {
+      background-color: #000000;
+      color: #ffffff;
+      font-family: sans-serif;
+      margin: 0;
+      padding: 30px 16px;
+    }
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 60px;
+      max-width: 1200px;
+      margin: 0 auto 40px;
+      padding: 20px 40px;
+    }
+
+    .price-grid h3 {
+      font-size: 26px;
+      text-transform: uppercase;
+      margin: 0 0 25px;
+    }
+
+    .price-grid .item {
+      margin-bottom: 22px;
+      text-align: right;
+    }
+
+    .price-grid .item p {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 6px;
+      font-size: 15px;
+    }
+
+    .price-grid .item p b {
+      display: contents;
+    }
+
+    .price-grid .item p b::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #333;
+    }
+
+    .price-grid .item a,
+    .groom-slide a {
+      display: inline-block;
+      background: #fff;
+      color: #111;
+      padding: 5px 14px;
+      font-size: 13px;
+      font-style: italic;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .groom-slide {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 35px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 40px;
+      overflow: hidden;
+    }
+
+    .groom-slide::before {
+      content: attr(data-bg);
+      position: absolute;
+      bottom: -25px;
+      left: 12%;
+      font-family: 'Brush Script MT', cursive;
+      font-size: 130px;
+      color: rgba(255, 255, 255, 0.08);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .groom-slide .side-title {
+      margin: 0;
+      font-size: 32px;
+      line-height: 1.05;
+      text-align: right;
+      font-weight: 800;
+    }
+
+    .groom-slide .item {
+      flex: 1;
+      position: relative;
+      z-index: 1;
+    }
+
+    .groom-slide .item p {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+
+    .groom-slide .item p b {
+      display: contents;
+    }
+
+    .groom-slide .item p b::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #333;
+    }
+
+    .groom-slide .bottom-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .groom-slide small {
+      color: #ccc;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <div class="price-grid">
+    <div class="col">
+      <h3>BEARD</h3>
+      <div class="item">
+        <p><b>BEARD CUT MACHINE</b> <span>150 EGP</span></p>
+        <a href="#">Beard Cut Machine</a>
+      </div>
+      <div class="item">
+        <p><b>BEARD CUT</b> <span>200 EGP</span></p>
+        <a href="#">Beard Cut</a>
+      </div>
+    </div>
+
+    <div class="col">
+      <h3>SPECIAL HAIR</h3>
+      <div class="item">
+        <p><b>HAIR DRYER</b> <span>220 EGP</span></p>
+        <a href="#">Hair Dryer</a>
+      </div>
+      <div class="item">
+        <p><b>CURLY</b> <span>550 EGP</span></p>
+        <a href="#">Curly</a>
+      </div>
+      <div class="item">
+        <p><b>BABYLISS</b> <span>280 EGP</span></p>
+        <a href="#">Babyliss</a>
+      </div>
+      <div class="item">
+        <p><b>EXTRAS</b> <span>150 EGP</span></p>
+        <a href="#">Extras</a>
+      </div>
+      <div class="item">
+        <p><b>DREAD (BRAIDS)</b> <span>Start From 1500 EGP</span></p>
+        <a href="#">Dread (Braids)</a>
+      </div>
+    </div>
+  </div>
+  <div class="price-grid">
+    <div class="col">
+      <h3>HAIR COLOR</h3>
+      <div class="item">
+        <p><b>HAIR TINT</b> <span>550 EGP</span></p>
+        <a href="#">Hair Coloring</a>
+      </div>
+      <div class="item">
+        <p><b>BEARD RINCAGE</b> <span>280 EGP</span></p>
+        <a href="#">Beard Rincage</a>
+      </div>
+      <div class="item">
+        <p><b>HAIR RINCAGE</b> <span>440 EGP</span></p>
+        <a href="#">Hair Rincage</a>
+      </div>
+      <div class="item">
+        <p><b>HAIR TINT SILVER/WHITE</b> <span>1800 EGP</span></p>
+        <a href="#">Hair Special Coloring(Silver/White)</a>
+      </div>
+      <div class="item">
+        <p><b>BEARD TINT</b> <span>280 EGP</span></p>
+        <a href="#">Beard Coloring</a>
+      </div>
+      <div class="item">
+        <p><b>TOPIC</b> <span>150 EGP</span></p>
+        <a href="#">Topic</a>
+      </div>
+      <div class="item">
+        <p><b>COLORING SERVICE</b> <span>280 EGP</span></p>
+        <a href="#">Hair Coloring Service</a>
+      </div>
+    </div>
+
+    <div class="col">
+      <h3>PEDICURE</h3>
+      <div class="item">
+        <p><b>MANICURE</b> <span>260 EGP</span></p>
+        <a href="#">Hand Pedicure</a>
+      </div>
+      <div class="item">
+        <p><b>PEDICURE</b> <span>390 EGP</span></p>
+        <a href="#">Feet Pedicure</a>
+      </div>
+    </div>
+  </div>
+  <div class="groom-slide" data-bg="Premium Service">
+    <h2 class="side-title">GROOM<br>PACKAGES</h2>
+
+    <div class="item">
+      <p><b>GROOM PACKAGE</b> <span>4200 EGP</span></p>
+      <div class="bottom-row">
+        <small>Hair Cut + Beard Cut + Oil Bath GK + Skin BioDerma + Hand &amp; Feet Pedicure +<br>Groom Finish (inside the store)</small>
+        <a href="#">Groom Package</a>
+      </div>
+    </div>
+    <br><br><br><br><br><br>
+  </div>
+  <div class="price-grid">
+    <div class="col">
+        <H2>Ctrl X</H2>
+        <div class="item">
+            <p>Ctrl X is a Web application that allow you to book the most suitable date & time for you to get a fresh haircut</p>
+        </div>
+    </div>
+    <div class="col">
+        <h2>CONTACT</h2>
+        <div class="item">Ahmed Heshmat St, Al Zamalek – Cairo – Egypt</div>
+    </div>
+    <div class="col">
+        <h2>INFO</h2>
+        <div class="item" style="text-align: left;">
+        Monday	10AM - 12AM - Night <br>
+        Tuesday	10AM - 12AM - Night <br>
+        Wednesday	10AM - 12AM - Night <br>
+        Thursday	10AM - 12AM - Night <br>
+        Friday	10AM - 12AM - Night <br>
+        Saturday	10AM - 12AM - Night <br>
+        Sunday	10AM - 12AM - Night</div>
+    </div>
+    </div>
+  </div>
+   </div>
+</body>
+</html>
