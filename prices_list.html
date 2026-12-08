@@ -1,13 +1,43 @@
 <!DOCTYPE html>
 <head>
     <link rel="stylesheet" href="prices_list_stylesheet.css">
+    <style>
+      body > .white-section,
+      body > .black-section,
+      body > footer.black-section {
+        position: relative;
+      }
+
+      body > .white-section::after,
+      body > .black-section::after,
+      body > footer.black-section::after {
+        content: "";
+        position: absolute;
+        right: 7%;
+        bottom: 0;
+        left: 7%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #c99a3b 18%, #e6ad4b 50%, #c99a3b 82%, transparent);
+        pointer-events: none;
+      }
+    </style>
 </head>
 <body>
+  <nav class="section-navigation" aria-label="Price sections">
+    <img src="images/gentleman.png" alt="Ctrl X Logo" class="logo">
+    <a href="#block1">Haircuts</a>
+    <a href="#block2">Beard &amp; Special Hair</a>
+    <a href="#block3">Treatments</a>
+    <a href="#block4">Color &amp; Pedicure</a>
+    <a href="#block5">Facial</a>
+    <a href="#block6">Packages</a>
+    <a href="#block7">Contact</a>
+</nav>
 <header>
     <img src="images/prices page img.jpg" >
 </header>
 
-    <div class="white-section">
+    <div id="block1" class="white-section">
     <!--HAIR CUTS-->
         <h2>HAIRCUT PRICES </h2>
         <div class="haircut">
@@ -31,7 +61,7 @@
         </div>
     </div>
 
-    <div class="black-section">
+    <div id="block2" class="black-section">
   <div class="price-grid">
     <div class="col">
       <h3>BEARD</h3>
@@ -71,7 +101,7 @@
   </div>
     </div>
 
-    <div class="white-section">
+    <div id="block3" class="white-section">
         <!--TREATMENTS**-->
     <h2>TREATMENTS</h2>
         <div class="treatment">
@@ -108,7 +138,7 @@
         </div>
     </div>
 
-    <div class="black-section">
+    <div id="block4" class="black-section">
   <div class="price-grid">
     <div class="col">
       <h3>HAIR COLOR</h3>
@@ -156,7 +186,7 @@
   </div>
     </div>
 
-    <div class="white-section">
+    <div id="block5" class="white-section">
         <!--FACIAL--> <h2> FACIAL</h2>
         <div class="treatment">
             <span class="treatment_name">Skin Clean</span>
@@ -176,7 +206,7 @@
         </div>
     </div>
 
-    <div class="black-section">
+    <div id="block6" class="black-section">
   <div class="groom-slide" data-bg="Premium Service">
     <h2 class="side-title">GROOM<br>PACKAGES</h2>
 
@@ -201,31 +231,38 @@
         </div>
     </div>
 
-    <div class="black-section">
-  <div class="price-grid">
-    <div class="col">
-        <H2>Ctrl X</H2>
-        <div class="item">
-            <p>Ctrl X is a Web application that allow you to book the most suitable date & time for you to get a fresh haircut</p>
-        </div>
-    </div>
-    <div class="col">
-        <h2>CONTACT</h2>
-        <div class="item">FCIS – MU – Egypt</div>
-    </div>
-    <div class="col">
-        <h2>INFO</h2>
-        <div class="item" style="text-align: left;">
-        Monday	10AM - 12AM - Night <br>
-        Tuesday	10AM - 12AM - Night <br>
-        Wednesday	10AM - 12AM - Night <br>
-        Thursday	10AM - 12AM - Night <br>
-        Friday	10AM - 12AM - Night <br>
-        Saturday	10AM - 12AM - Night <br>
-        Sunday	10AM - 12AM - Night</div>
-    </div>
-    </div>
-    </div>
+    <footer id="block7" class="black-section">
+      <div class="price-grid">
+        <section class="col" aria-labelledby="footer-about">
+          <h2 id="footer-about">Ctrl X</h2>
+          <p>Look sharp, feel confident. Book your next barber appointment with Ctrl X.</p>
+        </section>
+        <section class="col" aria-labelledby="footer-contact">
+          <h2 id="footer-contact">Contact</h2>
+          <p>Get in touch to learn more or book your visit.</p>
+          <p>Phone: <a href="tel:+20123456789">+20 123 456 789</a></p>
+          <p>Email: <a href="mailto:info@ctrlx.com">info@ctrlx.com</a></p>
+        </section>
+        <section class="col" aria-labelledby="footer-visit">
+          <h2 id="footer-visit">Visit Us</h2>
+          <p>Opening hours: Monday–Saturday, 10:00 AM–12:00 AM</p>
+          <p>123 Main Street, Cairo, Egypt</p>
+        </section>
+      </div>
+      <p class="footer-copyright">&copy; Ctrl X. All rights reserved.</p>
+    </footer>
+
+    <button class="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" />
+      </svg>
+    </button>
+    
+    <script>
+      document.querySelector('.back-to-top').addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    </script>
 
 </body>
 </html>
