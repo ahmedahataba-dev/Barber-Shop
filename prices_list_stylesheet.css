@@ -110,10 +110,11 @@ header img {
 }
 
 .desc {
-    display: block;
+    /* display: block; */
     margin-top: 5px;
+    padding-left: 25px;
     font-size: 13px;
-    color: #777;
+    color: gray;
 }
 
 /* YOUSSEF ESSAM */
