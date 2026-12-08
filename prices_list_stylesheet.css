@@ -24,7 +24,7 @@ html {
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
     }
 
-
+/* AHMED HOSSAM */
 /* --- Navigation Sections --- */
 .section-navigation {
     display: flex;
@@ -78,7 +78,9 @@ header img {
     display: block;
 }
 
-/* --- YOUR WHITE SECTIONS --- */
+
+/* AHMED AYMAN */
+/* - WHITE SECTIONS - */
 .white-section {
     background-color: #ffffff;
     color: #000000;
@@ -114,7 +116,8 @@ header img {
     color: #777;
 }
 
-/* --- YOUR FRIEND'S BLACK SECTIONS (AS-IS) --- */
+/* YOUSSEF ESSAM */
+/* - BLACK SECTIONS (AS-IS) - */
 .black-section {
     background-color: #000000;
     color: #ffffff;
@@ -242,6 +245,7 @@ header img {
     line-height: 1.45;
 }
 
+    /* AHMED HOSSAM */
 /* --- Footer --- */
 footer {
     padding: 32px 24px;
