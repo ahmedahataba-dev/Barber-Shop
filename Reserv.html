@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <title>Document</title>
+</head>
+<body>
+
+    <header>
+
+        <div class="container" >
+            
+            <a href="index.html" class="rv_logo">
+
+                <img src="imgs/gentleman.png" class="logo" alt="">
+
+                <h1>TEST</h1>
+            </a>
+        </div>
+
+    </header>
+
+    <section class="sec_1_rv">
+
+        <div class="container">
+
+            <div class="service">
+
+                <div class="haircuts">
+
+                    <h2>Haircut</h2>
+
+                    <p>Choose your haircut</p>
+
+
+                    <div class="haircut_obj">
+
+
+                        <div class="haircut-list">
+
+                            <label class="haircut-item">
+                                <input type="radio" name="haircut" value="classic">
+                                <span class="haircut-card">
+                                <span class="haircut-name">Classic Cut</span>
+                                <span class="haircut-price">100 EGP</span>
+                                <span class="haircut-plus"></span>
+                                </span>
+                            </label>
+
+                            <label class="haircut-item">
+                                <input type="radio" name="haircut" value="fade">
+                                <span class="haircut-card">
+                                <span class="haircut-name">Fade</span>
+                                <span class="haircut-price">120 EGP</span>
+                                <span class="haircut-plus"></span>
+                                </span>
+                            </label>
+
+                            <label class="haircut-item">
+                                <input type="radio" name="haircut" value="beard">
+                                <span class="haircut-card">
+                                <span class="haircut-name">Beard Trim</span>
+                                <span class="haircut-price">60 EGP</span>
+                                <span class="haircut-plus"></span>
+                                </span>
+                            </label>
+
+                            <label class="haircut-item">
+                                <input type="radio" name="haircut" value="combo">
+                                <span class="haircut-card">
+                                <span class="haircut-name">Haircut + Beard</span>
+                                <span class="haircut-price">150 EGP</span>
+                                <span class="haircut-plus"></span>
+                                </span>
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="beard">
+
+                    <h2>Beard</h2>
+                    <p>Choose your beard style</p>
+
+
+                    <div class="beard_obj">
+
+                        <div class="haircut-list">
+
+                            <label class="haircut-item">
+                                <input type="radio" name="beard" value="Beard Trim" data-price="60">
+                                <span class="haircut-card">
+                                <span class="haircut-name">Beard Trim</span>
+                                <span class="haircut-price">60 EGP</span>
+                                <span class="haircut-plus"></span>
+                                </span>
+                            </label>
+
+                            <label class="haircut-item">
+                                <input type="radio" name="beard" value="Shape-up" data-price="80">
+                                <span class="haircut-card">
+                                <span class="haircut-name">Shape-up</span>
+                                <span class="haircut-price">80 EGP</span>
+                                <span class="haircut-plus"></span>
+                                </span>
+                            </label>
+
+                            <label class="haircut-item">
+                                <input type="radio" name="beard" value="Clean Shave" data-price="70">
+                                <span class="haircut-card">
+                                <span class="haircut-name">Clean Shave</span>
+                                <span class="haircut-price">70 EGP</span>
+                                <span class="haircut-plus"></span>
+                                </span>
+                            </label>
+
+                            <label class="haircut-item">
+                                <input type="radio" name="beard" value="Beard Dye" data-price="90">
+                                <span class="haircut-card">
+                                <span class="haircut-name">Beard Dye</span>
+                                <span class="haircut-price">90 EGP</span>
+                                <span class="haircut-plus"></span>
+                                </span>
+                            </label>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="payment">
+                payment
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <script>
+        var boxes = document.querySelectorAll('.haircut-item input');
+        var reservBtn = document.querySelector('.reserv-btn');
+
+        // كل الاختيارات (شعر + دقن)
+        function getSelected() {
+            var checked = document.querySelectorAll('.haircut-item input:checked');
+            return Array.from(checked).map(function (c) {
+            return { group: c.name, name: c.value, price: Number(c.dataset.price) };
+            });
+        }
+
+        function getTotal() {
+            return getSelected().reduce(function (sum, s) { return sum + s.price; }, 0);
+        }
+
+        // تحديث الإجمالي
+        function updateTotal() {
+            var out = document.getElementById('total-price');
+            if (out) out.textContent = getTotal() + ' EGP';
+        }
+
+        boxes.forEach(function (box) {
+            box.addEventListener('change', updateTotal);
+        });
+
+        // زرار الحجز
+        if (reservBtn) {
+            reservBtn.addEventListener('click', function () {
+            var selected = getSelected();
+
+            if (selected.length === 0) {
+                alert('اختار خدمة واحدة على الأقل');
+                return;
+            }
+
+            var hair = selected.filter(function (s) { return s.group === 'haircut'; })
+                                .map(function (s) { return s.name; });
+            var beard = selected.filter(function (s) { return s.group === 'beard'; })
+                                .map(function (s) { return s.name; });
+
+            alert(
+                'الشعر: ' + (hair.join(', ') || 'مفيش') +
+                '\nالدقن: ' + (beard.join(', ') || 'مفيش') +
+                '\nالإجمالي: ' + getTotal() + ' EGP'
+            );
+            });
+        }
+
+        updateTotal();
+    </script>
+
+
+</body>
+</html>

@@ -38,7 +38,7 @@ html {
 }
 
 @media (min-width: 1400px) {
-    .container { max-width: 1320px; }
+    .container { max-width: 1620px; }
 }
 
 a{
@@ -87,6 +87,26 @@ header nav ul{
     background-image: url("images/CUTER.png");
     background-repeat: no-repeat;
     background-size: cover;
+    position: relative;
+}
+
+.sec_1 .Resv {
+    position: absolute;
+    top: 70%;
+    right: 50%;
+    /* transform: translate(50%,-50%); */
+    background-color:#d4af37;
+    padding: 24px 42px;
+    border-radius: 18px;
+    color:#ffffff;
+    font-size: 28px;
+    transition: 400ms;
+}
+
+.sec_1 .Resv:hover {
+    background-color: #a37e06;
+    /* padding: 34px 52px; */
+    transform: scale(1.05);
 }
 
 .burger {
@@ -105,6 +125,85 @@ header nav ul{
     border-radius: 5px;
     display: none;
 }
+
+.sec_1 .head {
+    width: 100%;
+    background-color: #111111;
+    border-bottom: 2px solid #b9955b;
+}
+
+
+.section-navigation {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+}
+.logo {
+    width: 52px;
+    height: 52px;
+    padding: 4px;
+    box-sizing: border-box;
+    object-fit: contain;
+    flex: 0 0 auto;
+    border: 2px solid #c9a46a;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* AHMED HOSSAM */
+/* --- Navigation Sections --- */
+.section-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 32px;
+    /* padding: 16px 24px; */
+    /* background-color: #111111;
+    border-bottom: 2px solid #b9955b; */
+}
+
+.section-navigation a {
+    position: relative;
+    padding: 8px 2px;
+    color: #f5f2ec;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.2s ease;
+}
+
+.section-navigation a::after {
+    position: absolute;
+    right: 0;
+    bottom: 2px;
+    left: 0;
+    height: 2px;
+    background-color: #b9955b;
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.2s ease;
+}
+
+.section-navigation a:hover,
+.section-navigation a:focus-visible {
+    color: #d7bc8d;
+}
+
+.section-navigation a:hover::after,
+.section-navigation a:focus-visible::after {
+    transform: scaleX(1);
+}
+
+/* header .logo {
+    width: 100%;
+    height: auto;
+    display: block;
+} */
 
 
 /* SEC_2 */
@@ -221,6 +320,158 @@ header nav ul{
     .sec_1 .call-btn {
         display: none;
     }
+}
+
+
+
+
+/* Reserv html */
+
+header .container .rv_logo {
+    display: flex;
+    align-items: center;
+}
+
+
+.sec_1_rv {
+    margin-top: 48px;
+}
+
+
+.sec_1_rv .container .service .haircuts,
+.sec_1_rv .container .service .beard {
+    background-color: #F1F1F1;
+    padding: 38px;
+    border-radius: 8px;
+
+}
+
+.sec_1_rv .container .service {
+    width: 40vw;
+    display: flex;
+    flex-direction: column;
+    gap: 52px;
+}
+
+.sec_1_rv .container {
+    display: flex;
+    justify-content: space-between;
+}
+
+.sec_1_rv .container .payment {
+    width: 17.5vw;
+    border-radius: 8px;
+}
+
+.sec_1_rv .container .haircuts h2,
+.sec_1_rv .container .beard h2 {
+    margin-bottom: 24px;
+}
+
+.sec_1_rv .container .haircuts p,
+.sec_1_rv .container .beard p  {
+    margin-bottom: 14px;
+}
+
+
+.sec_1_rv .container .haircuts .haircut_obj,
+.sec_1_rv .container .beard .beard_obj,
+.sec_1_rv .container .payment {
+    background-color: #CBCBCB;
+    border-radius: 8px;
+    padding: 42px;
+}
+
+ /* ===== قايمة الحلاقة ===== */
+.haircut-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.haircut-item {
+  cursor: pointer;
+}
+
+/* نخفي الـ checkbox الأصلي */
+.haircut-item input {
+  display: none;
+}
+
+/* الكارت */
+.haircut-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  background: #fff;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  font-size: 16px;
+  transition: all 0.25s ease;
+}
+
+.haircut-name {
+  flex: 1;
+  font-weight: 600;
+  color: #222;
+}
+
+.haircut-price {
+  font-size: 14px;
+  color: #777;
+}
+
+/* علامة الزائد */
+.haircut-plus {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #d4a017;
+  color: #d4a017;
+  font-size: 20px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+}
+
+.haircut-plus::before {
+  content: "+";
+}
+
+/* hover */
+.haircut-item:hover .haircut-card {
+  border-color: #d4a017;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(212, 160, 23, 0.25);
+}
+
+/* لما يتختار */
+.haircut-item input:checked + .haircut-card {
+  background: linear-gradient(135deg, #f7d154 0%, #d4a017 50%, #b8860b 100%);
+  border-color: #b8860b;
+  box-shadow: 0 4px 12px rgba(212, 160, 23, 0.4);
+}
+
+.haircut-item input:checked + .haircut-card .haircut-name,
+.haircut-item input:checked + .haircut-card .haircut-price {
+  color: #fff;
+}
+
+.haircut-item input:checked + .haircut-card .haircut-plus {
+  background: #fff;
+  color: #b8860b;
+  border-color: #fff;
+  transform: rotate(360deg);
+}
+
+.haircut-item input:checked + .haircut-card .haircut-plus::before {
+  content: "✓";
+  font-size: 16px;
 }
 
 
