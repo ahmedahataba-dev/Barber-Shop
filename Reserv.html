@@ -44,7 +44,7 @@
                                 <input type="radio" name="haircut" value="classic">
                                 <span class="haircut-card">
                                 <span class="haircut-name">Classic Cut</span>
-                                <span class="haircut-price">100 EGP</span>
+                                <span class="haircut-price" value="100">100 EGP</span>
                                 <span class="haircut-plus"></span>
                                 </span>
                             </label>
@@ -53,7 +53,7 @@
                                 <input type="radio" name="haircut" value="fade">
                                 <span class="haircut-card">
                                 <span class="haircut-name">Fade</span>
-                                <span class="haircut-price">120 EGP</span>
+                                <span class="haircut-price" value="120">120 EGP</span>
                                 <span class="haircut-plus"></span>
                                 </span>
                             </label>
@@ -62,7 +62,7 @@
                                 <input type="radio" name="haircut" value="beard">
                                 <span class="haircut-card">
                                 <span class="haircut-name">Beard Trim</span>
-                                <span class="haircut-price">60 EGP</span>
+                                <span class="haircut-price" value="60">60 EGP</span>
                                 <span class="haircut-plus"></span>
                                 </span>
                             </label>
@@ -71,7 +71,7 @@
                                 <input type="radio" name="haircut" value="combo">
                                 <span class="haircut-card">
                                 <span class="haircut-name">Haircut + Beard</span>
-                                <span class="haircut-price">150 EGP</span>
+                                <span class="haircut-price" value="150">150 EGP</span>
                                 <span class="haircut-plus"></span>
                                 </span>
                             </label>
@@ -96,7 +96,7 @@
                                 <input type="radio" name="beard" value="Beard Trim" data-price="60">
                                 <span class="haircut-card">
                                 <span class="haircut-name">Beard Trim</span>
-                                <span class="haircut-price">60 EGP</span>
+                                <span class="haircut-price" value="60">60 EGP</span>
                                 <span class="haircut-plus"></span>
                                 </span>
                             </label>
@@ -105,7 +105,7 @@
                                 <input type="radio" name="beard" value="Shape-up" data-price="80">
                                 <span class="haircut-card">
                                 <span class="haircut-name">Shape-up</span>
-                                <span class="haircut-price">80 EGP</span>
+                                <span class="haircut-price" value="80">80 EGP</span>
                                 <span class="haircut-plus"></span>
                                 </span>
                             </label>
@@ -114,7 +114,7 @@
                                 <input type="radio" name="beard" value="Clean Shave" data-price="70">
                                 <span class="haircut-card">
                                 <span class="haircut-name">Clean Shave</span>
-                                <span class="haircut-price">70 EGP</span>
+                                <span class="haircut-price" value="70">70 EGP</span>
                                 <span class="haircut-plus"></span>
                                 </span>
                             </label>
@@ -123,7 +123,7 @@
                                 <input type="radio" name="beard" value="Beard Dye" data-price="90">
                                 <span class="haircut-card">
                                 <span class="haircut-name">Beard Dye</span>
-                                <span class="haircut-price">90 EGP</span>
+                                <span class="haircut-price" value="90">90 EGP</span>
                                 <span class="haircut-plus"></span>
                                 </span>
                             </label>
@@ -137,7 +137,9 @@
 
             <div class="payment">
                 payment
-
+                
+                <button type="submit" class="reserv-btn" onclick="TakeInfo(event)">submit</button>
+                
             </div>
 
 
@@ -146,6 +148,7 @@
 
     </section>
 
+    <script src="logic.js"></script>
 
 
     <script>
