@@ -1,3 +1,32 @@
+/* -----------  */
+
+@media (min-width: 576px) {
+    .container { max-width: 540px; }
+}
+@media (min-width: 768px) {
+    .container { max-width: 720px; }
+}
+@media (min-width: 992px) {
+    .container { max-width: 960px; }
+}
+@media (min-width: 1200px) {
+    .container { max-width: 1140px; }
+}
+@media (min-width: 1400px) {
+    .container { max-width: 1320px; }
+}
+.head {
+    background-color: #111111;
+    border-bottom: 2px solid #b9955b;
+}
+
+.container {
+    margin: auto;
+}
+
+/* --------- */
+
+
 body {
     margin: 0;
     padding: 0;
@@ -28,13 +57,12 @@ html {
 /* --- Navigation Sections --- */
 .section-navigation {
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: 8px 32px;
     padding: 16px 24px;
     background-color: #111111;
-    border-bottom: 2px solid #b9955b;
 }
 
 .section-navigation a {
