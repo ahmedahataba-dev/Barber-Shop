@@ -5,7 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" type="text/css" href="style.css">
-    <title>Document</title>
+    <title>Reservation</title>
+    
 </head>
 
 <body>
@@ -31,7 +32,7 @@
             <form action="save_reservations.php" method="post" class="rv_form">
 
                 <div class="service">
-                    <div class="haircuts">
+                    <div id="haircutStep" class="haircuts reservation-step">
 
                         <h2 class="card_title">Haircut</h2>
 
@@ -42,7 +43,7 @@
                             <div class="haircut-list">
 
                                 <label class="haircut-item">
-                                    <input type="radio" name="haircut" value="classic">
+                                    <input type="radio" name="haircut" value="classic" data-price="100">
                                     <span class="haircut-card">
                                     <span class="haircut-name">Classic Cut</span>
                                     <span class="haircut-price" value="100">100 EGP</span>
@@ -51,7 +52,7 @@
                                 </label>
 
                                 <label class="haircut-item">
-                                    <input type="radio" name="haircut" value="fade">
+                                    <input type="radio" name="haircut" value="fade" data-price="120">
                                     <span class="haircut-card">
                                     <span class="haircut-name">Fade</span>
                                     <span class="haircut-price" value="120">120 EGP</span>
@@ -60,7 +61,7 @@
                                 </label>
 
                                 <label class="haircut-item">
-                                    <input type="radio" name="haircut" value="beard">
+                                    <input type="radio" name="haircut" value="beard" data-price="60">
                                     <span class="haircut-card">
                                     <span class="haircut-name">Beard Trim</span>
                                     <span class="haircut-price" value="60">60 EGP</span>
@@ -69,7 +70,7 @@
                                 </label>
 
                                 <label class="haircut-item">
-                                    <input type="radio" name="haircut" value="combo">
+                                    <input type="radio" name="haircut" value="combo" data-price="150">
                                     <span class="haircut-card">
                                     <span class="haircut-name">Haircut + Beard</span>
                                     <span class="haircut-price" value="150">150 EGP</span>
@@ -81,7 +82,7 @@
 
                     </div>
 
-                    <div class="beard">
+                    <div id="beardStep" class="beard reservation-step" hidden>
 
                         <h2 class="card_title">Beard</h2>
                         <p class="card_des">Choose your beard style</p>
@@ -129,13 +130,13 @@
                         </div>
                     </div>
 
-                    <div class="barber">
+                    <div id="barberStep" class="barber reservation-step" hidden>
                         <h2 class="card_title">Barber</h2>
                         <p class="card_des">Choose your barber</p>
                         <div class="barber_list">
 
                             <label class="barber_obj">
-                                <input type="radio" name="barber" value="ahmed_ghieth">
+                                <input type="radio" name="barber" value="ahmed_ghieth" data-price="100">
                                 <img src="images/Ahmed ghieth.jpeg" alt="Ahmed ghieth">
                                 <div class="barber_des">
                                     <h2>Ahmed ghieth</h2>
@@ -154,7 +155,7 @@
                             </label>
 
                             <label class="barber_obj">
-                                <input type="radio" name="barber" value="yousef_essam">
+                                <input type="radio" name="barber" value="yousef_essam" data-price="100">
                                 <img src="images/youssef_barber.png" alt="Yousef Essam">
                                 <div class="barber_des">
                                     <h2>Yousef Essam</h2>
@@ -172,7 +173,7 @@
                             </label>
 
                             <label class="barber_obj">
-                                <input type="radio" name="barber" value="ahmed_ayman">
+                                <input type="radio" name="barber" value="ahmed_ayman" data-price="50">
                                 <img src="images/Ahmed Aymen.png" alt="Ahmed ayman">
                                 <div class="barber_des">
                                     <h2>Ahmed ayman</h2>
@@ -191,7 +192,7 @@
                             </label>
 
                             <label class="barber_obj">
-                                <input type="radio" name="barber" value="ahmed_hossam">
+                                <input type="radio" name="barber" value="ahmed_hossam" data-price="40">
                                 <img src="images/Ahmed_hossam.png" alt="Ahmed Hossam">
                                 <div class="barber_des">
                                     <h2>Ahmed Hossam</h2>
@@ -209,7 +210,7 @@
                             </label>
 
                             <label class="barber_obj">
-                                <input type="radio" name="barber" value="ahmed_waleed">
+                                <input type="radio" name="barber" value="ahmed_waleed" data-price="35">
                                 <img src="images/Ahmed Waleed.jpeg" alt="Ahmed waleed">
                                 <div class="barber_des">
                                     <h2>Ahmed waleed</h2>
@@ -227,7 +228,7 @@
                     </div>
 
 
-                    <div class="booking-wrapper">
+                    <div id="bookingStep" class="booking-wrapper reservation-step" hidden>
                         <h2 class="booking-label card_title" for="bookingDateInput">
                             Appointment Date and Time 
                         </h2>
@@ -321,11 +322,14 @@
                     </div>
                 </div>
             </form>
-            <div class="payment">
-                payment
-                
+            <div id="paymentStep" class="payment reservation-step" hidden>
+                <h2 class="card_title">Payment Summary</h2>
+                <div id="payment-summary">
+                    <p id="payment-items">No services selected</p>
+                    <p><strong>Total: <span id="total-price">0 EGP</span></strong></p>
+                </div>
+
                 <button type="submit" class="reserv-btn" onclick="TakeInfo(event)">submit</button>
-                
             </div>
 
 
@@ -335,16 +339,21 @@
     </section>
 
     <script src="logic.js"></script>
-
+    
 
     <script>
-        var boxes = document.querySelectorAll('.haircut-item input');
-        var reservBtn = document.querySelector('.reserv-btn');
+        var boxes = document.querySelectorAll('.haircut-item input, input[name="barber"]');
 
         function getSelected() {
-            var checked = document.querySelectorAll('.haircut-item input:checked');
+            var checked = document.querySelectorAll('.haircut-item input:checked, input[name="barber"]:checked');
             return Array.from(checked).map(function (c) {
-            return { group: c.name, name: c.value, price: Number(c.dataset.price) };
+                var label = c.closest('label');
+                var nameElement = label.querySelector('.haircut-name, .barber_des h2');
+                return {
+                    group: c.name,
+                    name: nameElement ? nameElement.textContent.trim() : c.value,
+                    price: Number(c.dataset.price)
+                };
             });
         }
 
@@ -352,38 +361,59 @@
             return getSelected().reduce(function (sum, s) { return sum + s.price; }, 0);
         }
 
-        function updateTotal() {
-            var out = document.getElementById('total-price');
-            if (out) out.textContent = getTotal() + ' EGP';
+        function updatePaymentSummary() {
+            var selected = getSelected();
+            var items = document.getElementById('payment-items');
+            var total = document.getElementById('total-price');
+
+            if (items) {
+                items.textContent = selected.length
+                    ? selected.map(function (s) { return s.name + ' - ' + s.price + ' EGP'; }).join(' | ')
+                    : 'No services selected';
+            }
+            if (total) total.textContent = getTotal() + ' EGP';
         }
 
         boxes.forEach(function (box) {
-            box.addEventListener('change', updateTotal);
+            box.addEventListener('change', updatePaymentSummary);
         });
 
-        if (reservBtn) {
-            reservBtn.addEventListener('click', function () {
-            var selected = getSelected();
+        updatePaymentSummary();
+        <!-- Ahmed hossam here -->
 
-            if (selected.length === 0) {
-                alert('اختار خدمة واحدة على الأقل');
-                return;
-            }
+        const reservationSteps = [
+            document.getElementById('haircutStep'),
+            document.getElementById('beardStep'),
+            document.getElementById('barberStep'),
+            document.getElementById('bookingStep'),
+            document.getElementById('paymentStep')
+        ];
 
-            var hair = selected.filter(function (s) { return s.group === 'haircut'; })
-                                .map(function (s) { return s.name; });
-            var beard = selected.filter(function (s) { return s.group === 'beard'; })
-                                .map(function (s) { return s.name; });
-
-            alert(
-                'الشعر: ' + (hair.join(', ') || 'مفيش') +
-                '\nالدقن: ' + (beard.join(', ') || 'مفيش') +
-                '\nالإجمالي: ' + getTotal() + ' EGP'
-            );
+        function showReservationStep(stepToShow) {
+            reservationSteps.forEach(function (step) {
+                step.hidden = step !== stepToShow;
             });
+
+            stepToShow.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
-        updateTotal();
+        document.querySelectorAll('input[name="haircut"]').forEach(function (input) {
+            input.addEventListener('change', function () {
+                showReservationStep(document.getElementById('beardStep'));
+            });
+        });
+
+        document.querySelectorAll('input[name="beard"]').forEach(function (input) {
+            input.addEventListener('change', function () {
+                showReservationStep(document.getElementById('barberStep'));
+            });
+        });
+
+        document.querySelectorAll('input[name="barber"]').forEach(function (input) {
+            input.addEventListener('change', function () {
+                showReservationStep(document.getElementById('bookingStep'));
+            });
+        });
     </script>
 
 
@@ -516,6 +546,8 @@
             btn.addEventListener("click", () => {
                 selectedSlot = slot;
                 renderSlots();
+                document.getElementById("paymentStep").hidden = false;
+                document.getElementById("paymentStep").scrollIntoView({ behavior: "smooth", block: "start" });
             });
             slotsGrid.appendChild(btn);
             });
