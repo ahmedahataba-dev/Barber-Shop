@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Booking Backend</title>
+</head>
+<body style="font-family: sans-serif; padding: 30px;">
+    <h2>Test Ctrl X Reservation Backend</h2>
+    
+    <form action="save_reservations.php" method="POST">
+        <label>Haircut:</label><br>
+        <input type="text" name="haircut" value="fade"><br><br>
+
+        <label>Beard:</label><br>
+        <input type="text" name="beard" value="Shape-up"><br><br>
+
+        <label>Barber:</label><br>
+        <input type="text" name="barber" value="ahmed_ghieth"><br><br>
+
+        <label>Date:</label><br>
+        <input type="date" name="res_date" value="2026-12-15"><br><br>
+
+        <label>Time Slot:</label><br>
+        <select name="res_time">
+            <option value="10:00 AM - 11:00 AM">10:00 AM - 11:00 AM</option>
+            <option value="11:00 AM - 12:00 PM">11:00 AM - 12:00 PM</option>
+        </select><br><br>
+
+        <label>Total Price:</label><br>
+        <input type="number" name="total_price" value="200"><br><br>
+
+        <button type="submit">Test Submit</button>
+    </form>
+</body>
+</html>
