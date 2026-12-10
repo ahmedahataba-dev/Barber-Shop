@@ -26,158 +26,160 @@
 
         <div class="container">
 
-            <div class="service">
+            <form action="save_reservations.php" method="post" class="rv_form">
 
-                <div class="haircuts">
+                <div class="service">
+                    <div class="haircuts">
 
-                    <h2>Haircut</h2>
+                        <h2>Haircut</h2>
 
-                    <p>Choose your haircut</p>
+                        <p>Choose your haircut</p>
+
+                        <div class="haircut_obj">
 
 
-                    <div class="haircut_obj">
+                            <div class="haircut-list">
 
+                                <label class="haircut-item">
+                                    <input type="radio" name="haircut" value="classic">
+                                    <span class="haircut-card">
+                                    <span class="haircut-name">Classic Cut</span>
+                                    <span class="haircut-price" value="100">100 EGP</span>
+                                    <span class="haircut-plus"></span>
+                                    </span>
+                                </label>
 
-                        <div class="haircut-list">
+                                <label class="haircut-item">
+                                    <input type="radio" name="haircut" value="fade">
+                                    <span class="haircut-card">
+                                    <span class="haircut-name">Fade</span>
+                                    <span class="haircut-price" value="120">120 EGP</span>
+                                    <span class="haircut-plus"></span>
+                                    </span>
+                                </label>
 
-                            <label class="haircut-item">
-                                <input type="radio" name="haircut" value="classic">
-                                <span class="haircut-card">
-                                <span class="haircut-name">Classic Cut</span>
-                                <span class="haircut-price" value="100">100 EGP</span>
-                                <span class="haircut-plus"></span>
-                                </span>
-                            </label>
+                                <label class="haircut-item">
+                                    <input type="radio" name="haircut" value="beard">
+                                    <span class="haircut-card">
+                                    <span class="haircut-name">Beard Trim</span>
+                                    <span class="haircut-price" value="60">60 EGP</span>
+                                    <span class="haircut-plus"></span>
+                                    </span>
+                                </label>
 
-                            <label class="haircut-item">
-                                <input type="radio" name="haircut" value="fade">
-                                <span class="haircut-card">
-                                <span class="haircut-name">Fade</span>
-                                <span class="haircut-price" value="120">120 EGP</span>
-                                <span class="haircut-plus"></span>
-                                </span>
-                            </label>
+                                <label class="haircut-item">
+                                    <input type="radio" name="haircut" value="combo">
+                                    <span class="haircut-card">
+                                    <span class="haircut-name">Haircut + Beard</span>
+                                    <span class="haircut-price" value="150">150 EGP</span>
+                                    <span class="haircut-plus"></span>
+                                    </span>
+                                </label>
 
-                            <label class="haircut-item">
-                                <input type="radio" name="haircut" value="beard">
-                                <span class="haircut-card">
-                                <span class="haircut-name">Beard Trim</span>
-                                <span class="haircut-price" value="60">60 EGP</span>
-                                <span class="haircut-plus"></span>
-                                </span>
-                            </label>
-
-                            <label class="haircut-item">
-                                <input type="radio" name="haircut" value="combo">
-                                <span class="haircut-card">
-                                <span class="haircut-name">Haircut + Beard</span>
-                                <span class="haircut-price" value="150">150 EGP</span>
-                                <span class="haircut-plus"></span>
-                                </span>
-                            </label>
+                            </div>
 
                         </div>
 
                     </div>
 
-                </div>
+                    <div class="beard">
 
-                <div class="beard">
-
-                    <h2>Beard</h2>
-                    <p>Choose your beard style</p>
+                        <h2>Beard</h2>
+                        <p>Choose your beard style</p>
 
 
-                    <div class="beard_obj">
+                        <div class="beard_obj">
 
-                        <div class="haircut-list">
+                            <div class="haircut-list">
 
-                            <label class="haircut-item">
-                                <input type="radio" name="beard" value="Beard Trim" data-price="60">
-                                <span class="haircut-card">
-                                <span class="haircut-name">Beard Trim</span>
-                                <span class="haircut-price" value="60">60 EGP</span>
-                                <span class="haircut-plus"></span>
-                                </span>
-                            </label>
+                                <label class="haircut-item">
+                                    <input type="radio" name="beard" value="Beard Trim" data-price="60">
+                                    <span class="haircut-card">
+                                    <span class="haircut-name">Beard Trim</span>
+                                    <span class="haircut-price" value="60">60 EGP</span>
+                                    <span class="haircut-plus"></span>
+                                    </span>
+                                </label>
 
-                            <label class="haircut-item">
-                                <input type="radio" name="beard" value="Shape-up" data-price="80">
-                                <span class="haircut-card">
-                                <span class="haircut-name">Shape-up</span>
-                                <span class="haircut-price" value="80">80 EGP</span>
-                                <span class="haircut-plus"></span>
-                                </span>
-                            </label>
+                                <label class="haircut-item">
+                                    <input type="radio" name="beard" value="Shape-up" data-price="80">
+                                    <span class="haircut-card">
+                                    <span class="haircut-name">Shape-up</span>
+                                    <span class="haircut-price" value="80">80 EGP</span>
+                                    <span class="haircut-plus"></span>
+                                    </span>
+                                </label>
 
-                            <label class="haircut-item">
-                                <input type="radio" name="beard" value="Clean Shave" data-price="70">
-                                <span class="haircut-card">
-                                <span class="haircut-name">Clean Shave</span>
-                                <span class="haircut-price" value="70">70 EGP</span>
-                                <span class="haircut-plus"></span>
-                                </span>
-                            </label>
+                                <label class="haircut-item">
+                                    <input type="radio" name="beard" value="Clean Shave" data-price="70">
+                                    <span class="haircut-card">
+                                    <span class="haircut-name">Clean Shave</span>
+                                    <span class="haircut-price" value="70">70 EGP</span>
+                                    <span class="haircut-plus"></span>
+                                    </span>
+                                </label>
 
-                            <label class="haircut-item">
-                                <input type="radio" name="beard" value="Beard Dye" data-price="90">
-                                <span class="haircut-card">
-                                <span class="haircut-name">Beard Dye</span>
-                                <span class="haircut-price" value="90">90 EGP</span>
-                                <span class="haircut-plus"></span>
-                                </span>
-                            </label>
+                                <label class="haircut-item">
+                                    <input type="radio" name="beard" value="Beard Dye" data-price="90">
+                                    <span class="haircut-card">
+                                    <span class="haircut-name">Beard Dye</span>
+                                    <span class="haircut-price" value="90">90 EGP</span>
+                                    <span class="haircut-plus"></span>
+                                    </span>
+                                </label>
+                            </div>
+
                         </div>
 
+                        
                     </div>
 
-                    
-                </div>
 
 
+                    <div class="barber">
+                        <h2>Barber</h2>
+                        <p>Choose your barber</p>
 
-                <h2>Barber</h2>
-                <p>Choose your barber</p>
-                <div class="barber">
+                        <div class="barber_list">
 
-                <label class="barber_obj">
-                    <input type="radio" name="barber" value="ahmed_ghieth">
-                    <img src="images/Ahmed ghieth.jpeg" alt="Ahmed ghieth">
-                    <div class="barber_des">
-                        <h2>Ahmed ghieth</h2>
+                            <label class="barber_obj">
+                                <input type="radio" name="barber" value="ahmed_ghieth">
+                                <img src="images/Ahmed ghieth.jpeg" alt="Ahmed ghieth">
+                                <div class="barber_des">
+                                    <h2>Ahmed ghieth</h2>
 
-                        <div class="rate">
-                            <img src="images/star-icon-full.png" alt="">
-                            <img src="images/star-icon-full.png" alt="">
-                            <img src="images/star-icon-full.png" alt="">
-                            <img src="images/star-half-yellow-icon.png" alt="">
-                            <img src="images/star-line-empty-yellow-icon.png" alt="">
-                        </div>
-                    </div>
-                </label>
+                                    <div class="rate">
+                                        <img src="images/star-icon-full.png" alt="">
+                                        <img src="images/star-icon-full.png" alt="">
+                                        <img src="images/star-icon-full.png" alt="">
+                                        <img src="images/star-half-yellow-icon.png" alt="">
+                                        <img src="images/star-line-empty-yellow-icon.png" alt="">
+                                    </div>
+                                </div>
+                            </label>
 
-                <label class="barber_obj">
-                    <input type="radio" name="barber" value="yousef_essam">
-                    <img src="images/youssef_barber.png" alt="Yousef Essam">
-                    <div class="barber_des">
-                        <h2>Yousef Essam</h2>
+                            <label class="barber_obj">
+                                <input type="radio" name="barber" value="yousef_essam">
+                                <img src="images/youssef_barber.png" alt="Yousef Essam">
+                                <div class="barber_des">
+                                    <h2>Yousef Essam</h2>
 
-                        <div class="rate">
-                            <img src="images/star-icon-full.png" alt="">
-                            <img src="images/star-icon-full.png" alt="">
-                            <img src="images/star-icon-full.png" alt="">
-                            <img src="images/star-icon-full.png" alt="">
-                            <img src="images/star-half-yellow-icon.png" alt="">
-                        </div>
+                                    <div class="rate">
+                                        <img src="images/star-icon-full.png" alt="">
+                                        <img src="images/star-icon-full.png" alt="">
+                                        <img src="images/star-icon-full.png" alt="">
+                                        <img src="images/star-icon-full.png" alt="">
+                                        <img src="images/star-half-yellow-icon.png" alt="">
+                                    </div>
 
-                    </div>
-                </label>
+                                </div>
+                            </label>
 
-                <label class="barber_obj">
-                    <input type="radio" name="barber" value="ahmed_ayman">
-                    <img src="images/Ahmed Aymen.png" alt="Ahmed ayman">
-                    <div class="barber_des">
-                        <h2>Ahmed ayman</h2>
+                            <label class="barber_obj">
+                                <input type="radio" name="barber" value="ahmed_ayman">
+                                <img src="images/Ahmed Aymen.png" alt="Ahmed ayman">
+                                <div class="barber_des">
+                                    <h2>Ahmed ayman</h2>
 
                         <div class="rate">
                             <img src="images/star-icon-full.png" alt="">
@@ -188,43 +190,43 @@
                             
                         </div>
 
-                    </div>
-                </label>
+                                </div>
+                            </label>
 
-                <label class="barber_obj">
-                    <input type="radio" name="barber" value="ahmed_hossam">
-                    <img src="images/Ahmed_hossam.png" alt="Ahmed Hossam">
-                    <div class="barber_des">
-                        <h2>Ahmed Hossam</h2>
+                            <label class="barber_obj">
+                                <input type="radio" name="barber" value="ahmed_hossam">
+                                <img src="images/Ahmed_hossam.png" alt="Ahmed Hossam">
+                                <div class="barber_des">
+                                    <h2>Ahmed Hossam</h2>
 
-                        <div class="rate">
-                            <img src="images/star-icon-full.png" alt="">
-                            <img src="images/star-icon-full.png" alt="">
-                            <img src="images/star-icon-full.png" alt="">
-                            <img src="images/star-icon-full.png" alt="">
-                            <img src="images/star-half-yellow-icon.png" alt="">
+                                    <div class="rate">
+                                        <img src="images/star-icon-full.png" alt="">
+                                        <img src="images/star-icon-full.png" alt="">
+                                        <img src="images/star-icon-full.png" alt="">
+                                        <img src="images/star-icon-full.png" alt="">
+                                        <img src="images/star-half-yellow-icon.png" alt="">
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label class="barber_obj">
+                                <input type="radio" name="barber" value="ahmed_waleed">
+                                <img src="images/Ahmed Waleed.jpeg" alt="Ahmed waleed">
+                                <div class="barber_des">
+                                    <h2>Ahmed waleed</h2>
+                                    <div class="rate">
+                                        <img src="images/star-icon-full.png" alt="">
+                                        <img src="images/star-icon-full.png" alt="">
+                                        <img src="images/star-icon-full.png" alt="">
+                                        <img src="images/star-icon-full.png" alt="">
+                                        <img src="images/star-line-empty-yellow-icon.png" alt="">
+                                    </div>
+                                </div>
+                            </label>
                         </div>
                     </div>
-                </label>
-
-                <label class="barber_obj">
-                    <input type="radio" name="barber" value="ahmed_waleed">
-                    <img src="images/Ahmed Waleed.jpeg" alt="Ahmed waleed">
-                    <div class="barber_des">
-                        <h2>Ahmed waleed</h2>
-                        <div class="rate">
-                            <img src="images/star-icon-full.png" alt="">
-                            <img src="images/star-icon-full.png" alt="">
-                            <img src="images/star-icon-full.png" alt="">
-                            <img src="images/star-icon-full.png" alt="">
-                            <img src="images/star-line-empty-yellow-icon.png" alt="">
-                        </div>
-                    </div>
-                </label>
-
                 </div>
-
-            </div>
+            </form>
 
             <div class="payment">
                 payment
