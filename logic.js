@@ -11,7 +11,6 @@ function TakeInfo(event){
 
     
     const beardprice = parseInt(selectedBeardRadio?.dataset.price ?? "0", 10) || 0;
-    event.preventDefault();
     var totalprice = price + beardprice;
     fd.append("totalprice", totalprice);
 
