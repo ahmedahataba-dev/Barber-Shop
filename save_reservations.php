@@ -2,7 +2,7 @@
 include("db.php");
     if ($_SERVER['REQUEST_METHOD']=='POST'){
         $haircut=$_POST['haircut']??'None';
-        $beard=$_POST['beard']??'None';// <--- ?? none !
+        $beard=$_POST['beard']??'None';
         $services="Haircut: $haircut | Beard: $beard";
         $barber=$_POST['barber']??'';
         $res_date=$_POST['res_date']??'';
