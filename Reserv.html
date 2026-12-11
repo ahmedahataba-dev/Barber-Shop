@@ -321,7 +321,6 @@
                     </div>
                     </div>
                 </div>
-            </form>
             <div id="paymentStep" class="payment reservation-step" hidden>
                 <h2 class="card_title">Payment Summary</h2>
                 <div id="payment-summary">
@@ -329,8 +328,12 @@
                     <p><strong>Total: <span id="total-price">0 EGP</span></strong></p>
                 </div>
 
+                <input type="hidden" name="res_date" id="hidden_res_date">
+                <input type="hidden" name="res_time" id="hidden_res_time">
+                <input type="hidden" name="total_price" id="hidden_total_price">
                 <button type="submit" class="reserv-btn" onclick="TakeInfo(event)">submit</button>
             </div>
+            </form>
 
 
         </div>
@@ -372,6 +375,8 @@
                     : 'No services selected';
             }
             if (total) total.textContent = getTotal() + ' EGP';
+            var hiddenTotal = document.getElementById('hidden_total_price');
+            if (hiddenTotal) hiddenTotal.value = getTotal();
         }
 
         boxes.forEach(function (box) {
@@ -525,6 +530,12 @@
             weekday: "long", month: "long", day: "numeric"
             });
             dateInput.value = formatInput(selectedDate);
+            const hiddenDate = document.getElementById("hidden_res_date");
+            if (hiddenDate) {
+                const mm = String(selectedDate.getMonth() + 1).padStart(2, "0");
+                const dd = String(selectedDate.getDate()).padStart(2, "0");
+                hiddenDate.value = selectedDate.getFullYear() + "-" + mm + "-" + dd;
+            }
 
             const prevCheck = new Date(selectedDate);
             prevCheck.setDate(prevCheck.getDate() - 1);
@@ -545,6 +556,8 @@
             btn.textContent = slot;
             btn.addEventListener("click", () => {
                 selectedSlot = slot;
+                const hiddenTime = document.getElementById("hidden_res_time");
+                if (hiddenTime) hiddenTime.value = slot;
                 renderSlots();
                 document.getElementById("paymentStep").hidden = false;
                 document.getElementById("paymentStep").scrollIntoView({ behavior: "smooth", block: "start" });
