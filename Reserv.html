@@ -525,7 +525,7 @@
             }
         }
 
-        function renderSlots() {
+ function renderSlots() {
             selectedDateTitle.textContent = selectedDate.toLocaleDateString("en-US", {
             weekday: "long", month: "long", day: "numeric"
             });
@@ -547,23 +547,35 @@
             eveningBtn.setAttribute("aria-selected", currentPeriod === "evening");
 
             const activeSlots = currentPeriod === "morning" ? MORNING_SLOTS : EVENING_SLOTS;
+            const selectedBarber = document.querySelector('input[name="barber"]:checked')?.value || "";
+            const formattedDate = hiddenDate ? hiddenDate.value : "";
 
-            slotsGrid.innerHTML = "";
-            activeSlots.forEach((slot) => {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "slot-btn" + (selectedSlot === slot ? " selected" : "");
-            btn.textContent = slot;
-            btn.addEventListener("click", () => {
-                selectedSlot = slot;
-                const hiddenTime = document.getElementById("hidden_res_time");
-                if (hiddenTime) hiddenTime.value = slot;
-                renderSlots();
-                document.getElementById("paymentStep").hidden = false;
-                document.getElementById("paymentStep").scrollIntoView({ behavior: "smooth", block: "start" });
-            });
-            slotsGrid.appendChild(btn);
-            });
+            fetch(`Get_Booked_Slots.php?barber=${selectedBarber}&res_date=${formattedDate}`)
+                .then(res => res.json())
+                .then(bookedSlots => {
+                    slotsGrid.innerHTML = "";
+                    activeSlots.forEach((slot) => {
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = "slot-btn" + (selectedSlot === slot ? " selected" : "");
+                    btn.textContent = slot;
+                    if (bookedSlots.includes(slot)) {
+                        btn.disabled = true;
+                        btn.style.opacity = "0.4";
+                        btn.style.cursor = "not-allowed";
+                        btn.textContent = slot + " (Booked)";
+                    }
+                    btn.addEventListener("click", () => {
+                        selectedSlot = slot;
+                        const hiddenTime = document.getElementById("hidden_res_time");
+                        if (hiddenTime) hiddenTime.value = slot;
+                        renderSlots();
+                        document.getElementById("paymentStep").hidden = false;
+                        document.getElementById("paymentStep").scrollIntoView({ behavior: "smooth", block: "start" });
+                    });
+                    slotsGrid.appendChild(btn);
+                    });
+                });
 
             if (selectedSlot) {
             confirmBar.style.display = "flex";
@@ -576,6 +588,7 @@
         function updateAll() {
             renderCalendar();
             renderSlots();
+            
         }
 
         morningBtn.addEventListener("click", () => {
@@ -663,7 +676,12 @@
         });
 
         updateAll();
+        
+        document.querySelectorAll('input[name="barber"]').forEach(radio => {
+            radio.addEventListener("change", renderSlots);
+        });
         })();
+       
 
     </script>
 </body>
