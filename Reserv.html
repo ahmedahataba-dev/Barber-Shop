@@ -549,7 +549,8 @@
             const activeSlots = currentPeriod === "morning" ? MORNING_SLOTS : EVENING_SLOTS;
             const selectedBarber = document.querySelector('input[name="barber"]:checked')?.value || "";
             const formattedDate = hiddenDate ? hiddenDate.value : "";
-
+            //=====================Fetch (youssef)=====================================
+            //doesnt allow choosing a booked time
             fetch(`Get_Booked_Slots.php?barber=${selectedBarber}&res_date=${formattedDate}`)
                 .then(res => res.json())
                 .then(bookedSlots => {
@@ -678,7 +679,7 @@
         updateAll();
         
         document.querySelectorAll('input[name="barber"]').forEach(radio => {
-            radio.addEventListener("change", renderSlots);
+            radio.addEventListener("change", renderSlots);//reload available time for barber when choosing another one
         });
         })();
        
