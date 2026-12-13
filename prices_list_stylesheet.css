@@ -279,7 +279,7 @@ header img {
 footer {
     padding: 32px 24px;
     background-color: #111111;
-    border-top: 2px solid #b9955b;
+    border-bottom: 2px solid #b9955b;
     color: #d7d2c8;
     text-align: center;
 }

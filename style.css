@@ -44,14 +44,6 @@ ul,ol{
     list-style: none;
 }
 
-header h1 {
-     
-  background-image: linear-gradient(163deg, #d4af37 27%, #000000 100%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-    
-}
 
 header a {
     color: white;
@@ -102,22 +94,6 @@ header nav ul{
     transform: scale(1.05);
 }
 
-.burger {
-    width: 35px;
-    height: 30px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    cursor: pointer;
-}
-
-.burger span {
-    width: 100%;
-    height: 3px;
-    background-color: #D4AF37;
-    border-radius: 5px;
-    display: none;
-}
 
 .sec_1 .head {
     width: 100%;
@@ -126,11 +102,6 @@ header nav ul{
 }
 
 
-.section-navigation {
-        position: sticky;
-        top: 0;
-        z-index: 1000;
-}
 .logo {
     width: 52px;
     height: 52px;
@@ -253,35 +224,13 @@ header nav ul{
 
 
 
-.burger {
-    width: 35px;
-    height: 25px;
-    display: none;
-    flex-direction: column;
-    justify-content: space-between;
-    cursor: pointer;
-}
 
-.burger span {
-    width: 100%;
-    height: 3px;
-    background-color: #D4AF37;
-    border-radius: 5px;
-}
 
 @media (max-width: 768px) {
     .sec_1 header .container {
         position: relative;
     }
 
-    .sec_1 .burger span {
-        display: block;
-    }
-
-    .sec_1 .burger {
-        margin-top: 12px;
-        display: flex; 
-    }
 
     .sec_1 header nav ul {
         display: none;
