@@ -547,25 +547,28 @@
             eveningBtn.setAttribute("aria-selected", currentPeriod === "evening");
 
             const activeSlots = currentPeriod === "morning" ? MORNING_SLOTS : EVENING_SLOTS;
+             //=====================(youssef)=====================================
             const selectedBarber = document.querySelector('input[name="barber"]:checked')?.value || "";
             const formattedDate = hiddenDate ? hiddenDate.value : "";
-            //=====================Fetch (youssef)=====================================
+           
             //doesnt allow choosing a booked time
             fetch(`Get_Booked_Slots.php?barber=${selectedBarber}&res_date=${formattedDate}`)
                 .then(res => res.json())
                 .then(bookedSlots => {
                     slotsGrid.innerHTML = "";
+                    //====================================================
                     activeSlots.forEach((slot) => {
                     const btn = document.createElement("button");
                     btn.type = "button";
                     btn.className = "slot-btn" + (selectedSlot === slot ? " selected" : "");
                     btn.textContent = slot;
+                    //===============================================================
                     if (bookedSlots.includes(slot)) {
                         btn.disabled = true;
-                        btn.style.opacity = "0.4";
+                        btn.style.opacity = "0.4"; //this part==>youssef
                         btn.style.cursor = "not-allowed";
                         btn.textContent = slot + " (Booked)";
-                    }
+                    }//==================================================================
                     btn.addEventListener("click", () => {
                         selectedSlot = slot;
                         const hiddenTime = document.getElementById("hidden_res_time");
@@ -677,7 +680,7 @@
         });
 
         updateAll();
-        
+        //==========================
         document.querySelectorAll('input[name="barber"]').forEach(radio => {
             radio.addEventListener("change", renderSlots);//reload available time for barber when choosing another one
         });
