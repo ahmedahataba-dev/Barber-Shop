@@ -105,10 +105,15 @@ var boxes = document.querySelectorAll('.haircut-item input, input[name="barber"]
             "9:00 PM", "9:30 PM"
         ];
 
-        const MIN_DATE = new Date(2026, 11, 10);
-        let selectedDate = new Date(2026, 11, 10);
-        let viewYear = 2026;
-        let viewMonth = 11;
+        function getToday() {
+            const now = new Date();
+            return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        }
+
+        let MIN_DATE = getToday();
+        let selectedDate = getToday();
+        let viewYear = selectedDate.getFullYear();
+        let viewMonth = selectedDate.getMonth();
         let currentPeriod = "morning";
         let selectedSlot = null;
 
@@ -134,15 +139,42 @@ var boxes = document.querySelectorAll('.haircut-item input, input[name="barber"]
             monthSelect.appendChild(opt);
         });
 
-        for (let y = 2026; y <= 2032; y++) {
-            const opt = document.createElement("option");
-            opt.value = y;
-            opt.textContent = y;
-            yearSelect.appendChild(opt);
+        function populateYearOptions() {
+            const startYear = MIN_DATE.getFullYear();
+            yearSelect.innerHTML = "";
+            for (let y = startYear; y <= startYear + 6; y++) {
+                const opt = document.createElement("option");
+                opt.value = y;
+                opt.textContent = y;
+                yearSelect.appendChild(opt);
+            }
         }
+
+        populateYearOptions();
 
         function isBeforeMin(y, m, d) {
             return new Date(y, m, d) < MIN_DATE;
+        }
+
+        function isToday(date) {
+            const today = getToday();
+            return date.getFullYear() === today.getFullYear() &&
+                date.getMonth() === today.getMonth() &&
+                date.getDate() === today.getDate();
+        }
+
+        function slotMinutes(slot) {
+            const match = slot.match(/^(\d{1,2}):(\d{2})\s(AM|PM)$/);
+            if (!match) return -1;
+            let hours = Number(match[1]) % 12;
+            if (match[3] === "PM") hours += 12;
+            return hours * 60 + Number(match[2]);
+        }
+
+        function isPastSlot(slot) {
+            if (!isToday(selectedDate)) return false;
+            const now = new Date();
+            return slotMinutes(slot) <= now.getHours() * 60 + now.getMinutes();
         }
 
         function formatInput(d) {
@@ -178,6 +210,10 @@ var boxes = document.querySelectorAll('.haircut-item input, input[name="barber"]
                 selectedDate.getDate() === d
                 ) {
                 btn.classList.add("selected");
+                }
+                if (isToday(new Date(viewYear, viewMonth, d))) {
+                    btn.classList.add("today");
+                    btn.setAttribute("aria-label", "Today, " + d);
                 }
                 btn.addEventListener("click", () => {
                 selectedDate = new Date(viewYear, viewMonth, d);
@@ -224,11 +260,11 @@ var boxes = document.querySelectorAll('.haircut-item input, input[name="barber"]
                     btn.type = "button";
                     btn.className = "slot-btn" + (selectedSlot === slot ? " selected" : "");
                     btn.textContent = slot;
-                    if (bookedSlots.includes(slot)) {
+                    if (bookedSlots.includes(slot) || isPastSlot(slot)) {
                         btn.disabled = true;
                         btn.style.opacity = "0.4";
                         btn.style.cursor = "not-allowed";
-                        btn.textContent = slot + " (Booked)";
+                        btn.textContent = slot + (bookedSlots.includes(slot) ? " (Booked)" : " (Passed)");
                     }
                     btn.addEventListener("click", () => {
                         selectedSlot = slot;
@@ -327,9 +363,9 @@ var boxes = document.querySelectorAll('.haircut-item input, input[name="barber"]
         });
 
         resetBtn.addEventListener("click", () => {
-            selectedDate = new Date(2026, 11, 10);
-            viewYear = 2026;
-            viewMonth = 11;
+            selectedDate = getToday();
+            viewYear = selectedDate.getFullYear();
+            viewMonth = selectedDate.getMonth();
             selectedSlot = null;
             updateAll();
         });
@@ -338,7 +374,32 @@ var boxes = document.querySelectorAll('.haircut-item input, input[name="barber"]
             confirmSummary.textContent = "Booked: " + selectedDateTitle.textContent + " at " + selectedSlot;
         });
 
+        function syncCalendarToToday() {
+            const today = getToday();
+            if (today.getTime() !== MIN_DATE.getTime()) {
+                MIN_DATE = today;
+                if (selectedDate < MIN_DATE) {
+                    selectedDate = today;
+                    selectedSlot = null;
+                }
+                viewYear = selectedDate.getFullYear();
+                viewMonth = selectedDate.getMonth();
+                populateYearOptions();
+                updateAll();
+            } else if (selectedSlot && isPastSlot(selectedSlot)) {
+                selectedSlot = null;
+                const hiddenTime = document.getElementById("hidden_res_time");
+                if (hiddenTime) hiddenTime.value = "";
+                renderSlots();
+            }
+        }
+
         updateAll();
+        window.addEventListener("focus", syncCalendarToToday);
+        document.addEventListener("visibilitychange", () => {
+            if (!document.hidden) syncCalendarToToday();
+        });
+        window.setInterval(syncCalendarToToday, 60000);
         
         document.querySelectorAll('input[name="barber"]').forEach(radio => {
             radio.addEventListener("change", renderSlots);//reload available time for barber when choosing another one
