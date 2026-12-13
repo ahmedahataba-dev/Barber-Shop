@@ -9,7 +9,7 @@ include("db.php");
         $res_time=$_POST['res_time']??'';
         $total_price=$_POST['total_price']??0;
         if( empty($barber)|| empty($res_date)|| empty($res_time)){
-            die ("Erorr: Barber Name And Reservation Date/Time Are Required");
+            die ("Error: Barber Name And Reservation Date/Time Are Required");
         }
         //searches for how many rows with the duplicate data
         $sql="SELECT 1 FROM reservations WHERE barber= ?  AND res_date= ? AND res_time= ?"; 
